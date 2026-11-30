@@ -1,0 +1,4 @@
+/* The child uses the source-derived complete B styles, including final overrides. */
+.m10-b-phonics{width:100%;min-width:0}
+.m10-b-phonics .bp-native-frame{display:block;width:100%;min-width:0;border:0;border-radius:0;background:#f4edff}
+.m10-b-phonics-route .screen:has(>.m10-b-phonics){max-width:none}

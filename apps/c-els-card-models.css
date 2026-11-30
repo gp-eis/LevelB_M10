@@ -1,0 +1,9 @@
+/* Native C source-text rows below the unchanged flashcard frame. */
+.c-els-card-models{width:min(100%,720px);box-sizing:border-box;margin:26px auto 0}
+.c-els-card-models h2{text-align:center;color:#1e6fd9}
+.c-els-card-models .c-els-model-row{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:18px;border-bottom:3px dashed #c4dba8}
+.c-els-card-models .c-els-model-row p{font:700 clamp(1.15rem,2.5vw,1.35rem)/1.8 var(--font-friendly);margin:0;overflow-wrap:anywhere;min-width:0}
+.c-els-card-models .c-els-model-row .reset-button{flex-shrink:0;min-height:44px}
+.c-els-card-models .c-els-model-row.is-listening{background:#fff7cf;border-radius:18px}
+.c-els-card-models .c-els-model-status{min-height:1.5em;color:#41627f;text-align:center;font-weight:800}
+@media(max-width:560px){.c-els-card-models .c-els-model-row{flex-direction:column;align-items:flex-start;gap:8px;padding:12px}.c-els-card-models .c-els-model-row p{font-size:1.12rem;line-height:1.5}}

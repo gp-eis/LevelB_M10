@@ -1,0 +1,11 @@
+/* Actual final Month9 B matching/paired Writing framing. Source pictures retain
+   native proportions; all selectors are restricted to this B component. */
+.m10-b-literacy .m10-match-row .picture-choice{padding:4px}
+.m10-b-literacy .m10-match-row .picture-choice img{display:block;width:100%;height:auto;aspect-ratio:317/192;object-fit:contain}
+.m10-b-literacy .source-pairs .trace-row{display:grid;grid-template-columns:minmax(130px,.65fr) minmax(0,1fr);align-items:center;gap:22px;margin:16px 0 24px}
+.m10-b-literacy .source-pairs .sentence-picture{box-sizing:border-box;width:100%;max-width:300px;justify-self:center;padding:12px;background:white;border-radius:22px}
+.m10-b-literacy .source-pairs .sentence-source-picture{display:block;width:100%;max-width:300px;height:auto;object-fit:contain}
+.m10-b-literacy .sentence-practice-controls{min-width:0}
+.m10-b-literacy .match-audio-status:not([hidden]){font:.9rem/1.4 var(--font-friendly);color:#a53747}
+.m10-b-literacy [hidden]{display:none!important}
+@media(max-width:600px){.m10-b-literacy .source-pairs .trace-row{grid-template-columns:1fr;gap:12px}.m10-b-literacy .source-pairs .sentence-picture{max-width:170px;padding:8px}.m10-b-literacy .source-pairs .sentence-source-picture{max-width:170px;margin:auto}}

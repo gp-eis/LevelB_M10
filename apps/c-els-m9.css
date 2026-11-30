@@ -1,0 +1,47 @@
+/* Scoped additions to the native Month9 C workbenches. The existing card,
+   tracing, recording, circle-choice and drawing proportions remain native. */
+.m10-c-els [hidden]{display:none!important}
+.m10-c-els{min-width:0}
+.m10-c-els .sentence-choice{text-align:center}
+.m10-c-els .c-els-read-layout{display:grid;grid-template-columns:minmax(0,650px) minmax(180px,260px);gap:20px;align-items:start;justify-content:center;margin:16px auto}
+.m10-c-els .c-els-cue-bank{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.m10-c-els .sticker-choice{display:grid;place-items:center;gap:6px;min-width:0;min-height:100px;padding:12px;border:4px solid white;border-radius:22px;background:#fff1b9;box-shadow:0 5px 0 #d2b454;font:900 1.1rem var(--font-friendly);color:#415032;cursor:pointer;touch-action:none;user-select:none}
+.m10-c-els .sticker-choice img{width:100%;height:105px;object-fit:contain;filter:drop-shadow(0 2px 2px #999);pointer-events:none;-webkit-user-drag:none}
+.m10-c-els .sticker-choice[aria-pressed=true]{outline:4px solid #8259d6;outline-offset:2px;background:#e9ddff}
+.m10-c-els .sticker-choice:disabled{opacity:.45;cursor:default}
+.m10-c-els .sticker-choice.is-dragging{cursor:grabbing;opacity:.45}
+.m10-c-els .c-els-chosen{min-width:0;padding:12px;border:3px solid white;border-radius:20px;background:#ffffffc9}
+.m10-c-els [data-cels-preview] img{display:block;width:100%;height:150px;object-fit:contain;margin:auto}
+.m10-c-els .completed-sentence{font-size:clamp(21px,3vw,30px);font-weight:900;overflow-wrap:anywhere}
+.m10-c-els .sticker-layout{display:grid;grid-template-columns:minmax(0,650px) minmax(180px,260px);justify-content:center;align-items:start;gap:20px;margin-top:16px}
+.m10-c-els .sticker-tray{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.m10-c-els .c-els-match-slots{display:grid;gap:18px}
+.m10-c-els .c-els-slot-row{display:flex;align-items:center;gap:10px;min-width:0}
+.m10-c-els .sticker-frame{display:flex;align-items:center;gap:10px;flex:1;min-width:0;min-height:115px;padding:12px;background:#fff;border:3px dashed #a694c9;border-radius:12px;color:#39561e;font:900 clamp(1rem,2vw,1.3rem)/1.4 var(--font-friendly);cursor:pointer;touch-action:manipulation}
+.m10-c-els .sticker-frame .c-els-slot-picture{width:100px;flex-shrink:0}
+.m10-c-els .sticker-frame .c-els-slot-picture img{width:100%;height:84px;object-fit:contain;display:block}
+.m10-c-els .sticker-frame .c-els-slot-picture:empty{border:2px dashed #c3b5dd;border-radius:12px;height:84px;background:#f8f4ff}
+.m10-c-els .sticker-frame.is-placed{border-color:#6abe55;border-style:solid}
+.m10-c-els .sticker-frame.is-placed img{animation:answer-pop .45s}
+.m10-c-els .sticker-frame.is-drop-target{outline:4px dashed #a36ee5;outline-offset:3px}
+.m10-c-els .sticker-frame.try-again{animation:c-shake .3s}
+.m10-c-els .sticker-status{min-height:2.5em;font-weight:900;color:#325c26}
+.m10-c-els .quiz-choices{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:18px 0}
+.m10-c-els .quiz-choice{padding:16px;min-height:64px;border:4px solid white;border-radius:22px;background:#dbf3ff;color:#234663;box-shadow:0 6px 0 #85b9cf;font:900 1.2rem var(--font-friendly);cursor:pointer;overflow-wrap:anywhere}
+.m10-c-els .quiz-choice:nth-child(even){background:#f3e5ff;box-shadow:0 6px 0 #c2a4d6}
+.m10-c-els .quiz-choice.is-correct{background:#d6ffbd;box-shadow:0 6px 0 #76b451,0 0 0 4px #ffd856;animation:answer-pop .5s}
+.m10-c-els .quiz-choice.is-correct::after{content:' ⭐'}
+.m10-c-els .quiz-choice.is-wrong{background:#ffe3e5;animation:c-shake .25s}
+.m10-c-els .c-els-review-group{padding:12px;border-bottom:3px dashed #c4dba8}
+.m10-c-els .c-els-review-group p{font-weight:800;line-height:1.5}
+.m10-c-els .c-els-grown-ups{margin-top:20px}
+.m10-c-els .drawing-page-tabs{display:flex;gap:10px;flex-wrap:wrap;justify-content:center}
+.m10-c-els .drawing-page-tabs button[aria-pressed=true]{background:#ffdd58;color:#513614;outline:3px solid #8259d6}
+.m10-c-els .els-colors button[data-cels-ink]{width:44px;height:44px;border:3px solid white;border-radius:50%;background:var(--ink);color:transparent;cursor:pointer;box-shadow:0 3px 0 #b5c4b0}
+.m10-c-els .sticker-choice:focus-visible,.m10-c-els .sticker-frame:focus-visible,.m10-c-els .quiz-choice:focus-visible,.m10-c-els .els-colors button:focus-visible{outline:4px solid #8056ce;outline-offset:4px}
+.c-els-drag-ghost{position:fixed;z-index:3000;width:150px;pointer-events:none;transform:translate(-50%,-50%);background:#fff2b8;border:3px solid white;border-radius:18px;padding:8px;box-shadow:0 4px 8px #0004}
+.c-els-drag-ghost img{display:block;width:100%;height:auto;max-height:135px;object-fit:contain}
+@media(max-width:760px){.m10-c-els .quiz-choice{font-size:1.1rem}.m10-c-els .c-els-slot-row{flex-direction:column;align-items:stretch}.m10-c-els .c-els-slot-row>.reset-button{align-self:center}}
+@media(max-width:650px){.m10-c-els .c-els-read-layout,.m10-c-els .sticker-layout{grid-template-columns:minmax(0,1fr);gap:14px}.m10-c-els .c-els-cue-bank,.m10-c-els .sticker-tray{grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}.m10-c-els .sticker-choice{padding:8px;min-height:100px;font-size:1rem}.m10-c-els .sticker-choice img{height:65px}.m10-c-els [data-cels-preview] img{height:105px}.m10-c-els .c-els-chosen{display:grid;grid-template-columns:100px minmax(0,1fr);gap:10px;align-items:center}.m10-c-els .completed-sentence{margin:0;font-size:1.1rem}.m10-c-els .c-els-chosen>.reset-button{grid-column:1/-1;justify-self:center}.m10-c-els .sticker-frame .c-els-slot-picture{width:82px}}
+@media(max-width:400px){.m10-c-els .quiz-choices{gap:10px}.m10-c-els .quiz-choice{padding:12px}.m10-c-els .sticker-choice{font-size:.9rem}}
+@media(prefers-reduced-motion:reduce){.m10-c-els .sticker-frame,.m10-c-els .sticker-frame.is-placed img,.m10-c-els .quiz-choice{animation:none!important}}

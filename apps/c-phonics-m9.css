@@ -1,0 +1,4 @@
+/* Complete native C cascades are isolated inside the trusted child document. */
+.m10-c-phonics{width:100%;min-width:0}
+.m10-c-phonics .cp-native-frame{display:block;width:100%;min-width:0;border:0;border-radius:0;background:#f4edff}
+.m10-c-phonics-route .screen:has(>.m10-c-phonics){max-width:none}
