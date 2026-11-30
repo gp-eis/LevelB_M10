@@ -657,13 +657,14 @@
   }
   function pendingMedia(type){
     const conversation=type==='conversation'?conversationWeek():undefined;
-    if(window.M10AMedia&&(lesson.level==='A'||conversation)){
+    const media=type==='song'?data?.weekSongs?.[lesson.level]?.[lesson.week]:conversation?.media;
+    if(window.M10AMedia&&(lesson.level==='A'||conversation||media)){
       frame('<div id="m10-a-media"></div>');
       el('#main').className='m10-a-media-host';
       activeCleanup=window.M10AMedia.mount({
         root:el('#m10-a-media'),kind:type,week:lesson.week,base:BASE,returnHref:cLiteracyReturn().href,
         caption:`Level ${lesson.level} · Month 10 · Week ${lesson.week}`,
-        media:conversation?.media,items:type==='tpr'?tprWeek():conversation?.items,
+        media,items:type==='tpr'?tprWeek():conversation?.items,
       });
       return;
     }
