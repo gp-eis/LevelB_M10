@@ -9,7 +9,7 @@
     if(page.type==='trace-say'&&(!Array.isArray(page.targets)||!page.targets.length||page.targets.some(t=>!t.imageKey||!t.sentence||t.textStatus!=='source-exact')))throw new TypeError('B writing requires every exact source sentence and picture.');
     return true;
   }
-  function mount({root,page,lesson,assets,base,speak,mute=()=>{},onComplete=()=>{},onReward=()=>{},onRecordingChange=()=>{},onRecordStart=mute}) {
+  function mount({root,page,lesson,assets,base,speak,mute=()=>{},onComplete=()=>{},onReward=()=>{},onRecordingChange=()=>{},onRecordStart=mute,muteForRecordingPlayback=mute}) {
     validate(page);
     if(!root||lesson?.level!=='B'||typeof speak!=='function'||!assets?.get)throw new TypeError('B Literacy requires its local root, lesson, pictures and listening adapter.');
     let disposed=false,voice=0,rewardTimer=null,disposeTrace=()=>{},disposeVoice=()=>{},complete=false;
@@ -65,7 +65,7 @@
       root.innerHTML=`<section class="card writing-activity source-pairs" id="lesson-focus"><h2>✏️ Trace &amp; say!</h2><p class="instruction">Trace it. Hear it. Say it! ⭐</p><div class="writing-layout sentence-pairs">${window.M10LiteracyTracing.rowsHTML(page.targets,image)}</div><p class="note">Follow the letters and tap Go! 🌟</p><button class="primary" type="button" data-writing-done>I’ve finished practicing</button><p class="activity-result" role="status" aria-live="polite"></p></section>`;
       const body=q('#lesson-focus');
       disposeTrace=window.M10LiteracyTracing.mount({root:body,lessonId:lesson.id,page:page.page,mute,onComplete:done=>{if(!disposed){complete=!!done;onComplete(complete);}},onReward:()=>{if(live())onReward();}});
-      disposeVoice=window.M10ARowRecording.mount({root:body,rows:page.targets.map((target,index)=>({id:String(index),text:target.sentence})),speak,mute,onRecordStart,onRecordingChange});
+      disposeVoice=window.M10ARowRecording.mount({root:body,rows:page.targets.map((target,index)=>({id:String(index),text:target.sentence})),speak,mute:muteForRecordingPlayback,onRecordStart,onRecordingChange});
     }
     const visibility=()=>{if(document.hidden)stop();};document.addEventListener('visibilitychange',visibility);
     const cleanup=()=>{if(disposed)return;disposed=true;stop();disposeVoice();disposeTrace();handlers.forEach(([node,event])=>node[event]=null);document.removeEventListener('visibilitychange',visibility);root.classList.remove('m10-b-literacy');};

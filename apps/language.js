@@ -573,7 +573,7 @@
       frame(`${literacyHeader(page)}<div id="m10-b-literacy"></div>`);
       if(!window.M10BLiteracy)throw new Error('Level B Literacy is not loaded.');
       const root=el('#m10-b-literacy'),version=epoch;let reward=()=>{},disposed=false;
-      const dispose=window.M10BLiteracy.mount({root,page:sourcePage,lesson,assets,base:BASE,speak:(text,end)=>speak(text,end,{localOnly:true}),mute,onRecordStart:mute,onRecordingChange:active=>{if(!disposed){recordingActive=active;document.body.classList.toggle('voice-recording',active);}},onComplete:done=>{if(!disposed)root.dataset.complete=String(!!done);},onReward:()=>{if(disposed||version!==epoch||document.hidden)return;reward();reward=window.M10ARewards.show({cancelSpeech:mute,returnFocus:document.activeElement});}});
+      const dispose=window.M10BLiteracy.mount({root,page:sourcePage,lesson,assets,base:BASE,speak:(text,end)=>speak(text,end,{localOnly:true}),mute,muteForRecordingPlayback:()=>mute({keepARowPlayback:true}),onRecordStart:mute,onRecordingChange:active=>{if(!disposed){recordingActive=active;document.body.classList.toggle('voice-recording',active);}},onComplete:done=>{if(!disposed)root.dataset.complete=String(!!done);},onReward:()=>{if(disposed||version!==epoch||document.hidden)return;reward();reward=window.M10ARewards.show({cancelSpeech:mute,returnFocus:document.activeElement});}});
       activeCleanup=()=>{disposed=true;reward();dispose();recordingActive=false;document.body.classList.remove('voice-recording');};return;
     }
     if(!adaptedPractice&&lesson.literacyPages?.length&&window.M10BookLiteracy){
