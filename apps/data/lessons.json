@@ -56135,8 +56135,8 @@
         }
       ],
       "reward": {
-        "imageKey": "a-game-reward-generic-m9-v1",
-        "kind": "evergreen-generic-completion-film"
+        "imageKey": "m10-b-good-job-v4",
+        "kind": "month10-themed-completion-film"
       }
     }
   },

@@ -9,7 +9,7 @@
     active?.();safe(cancelSpeech);
     const focusBefore=returnFocus||document.activeElement,modal=document.createElement('div');
     modal.className='reward-modal m10-a-reward';
-    modal.innerHTML='<section class="reward-dialog" role="dialog" aria-modal="true" aria-label="Great job celebration"><button type="button" class="reward-close" aria-label="Close celebration">×</button><h2>🌟 Great job!</h2>'+(clipURL?'<video data-stream-lesson playsinline preload="metadata" aria-label="Good-job celebration"></video>':'')+'<p class="reward-fallback" role="status">⭐ You did it! ⭐</p><button type="button" class="reward-replay">▶ Play again</button><button type="button" class="reward-done">Keep going! ➜</button></section>';
+    modal.innerHTML='<section class="reward-dialog" role="dialog" aria-modal="true" aria-label="Great job celebration"><button type="button" class="reward-close" aria-label="Close celebration">×</button><h2>🌟 Great job!</h2>'+(clipURL?'<video playsinline preload="metadata" aria-label="Good-job celebration"></video>':'')+'<p class="reward-fallback" role="status">⭐ You did it! ⭐</p><button type="button" class="reward-replay">▶ Play again</button><button type="button" class="reward-done">Keep going! ➜</button></section>';
     const siblings=[...document.body.children].map(element=>({element,inert:element.inert})),oldOverflow=document.body.style.overflow;
     let disposed=false,playVersion=0;document.body.append(modal);siblings.forEach(({element})=>element.inert=true);document.body.style.overflow='hidden';
     const video=modal.querySelector('video'),fallback=modal.querySelector('.reward-fallback');
