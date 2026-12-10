@@ -124715,6 +124715,14 @@
       "2": {
         "src": "assets/month10/level-b/literacy/opening-videos/week-2-korean.mp4",
         "poster": "assets/month10/level-b/literacy/opening-videos/week-2-korean.jpg"
+      },
+      "3": {
+        "src": "assets/month10/level-b/literacy/opening-videos/week-3-korean.mp4",
+        "poster": "assets/month10/level-b/literacy/opening-videos/week-3-korean.jpg"
+      },
+      "4": {
+        "src": "assets/month10/level-b/literacy/opening-videos/week-4-korean.mp4",
+        "poster": "assets/month10/level-b/literacy/opening-videos/week-4-korean.jpg"
       }
     }
   },
