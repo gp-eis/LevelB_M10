@@ -210,7 +210,10 @@
     sync();
     return {dispose,setActive};
   }
-  function mount(options){return attach(options).dispose;}
+  function mount(options){
+    const controller=attach(options);
+    return Object.assign(controller.dispose,{setActive:controller.setActive});
+  }
   function mountPrompt({root,prompts,initialId,...options}={}){
     if(!root||!Array.isArray(prompts)||!prompts.length||prompts.some(p=>!p||p.id===undefined||typeof p.text!=='string'||!p.text.trim())||new Set(prompts.map(p=>String(p.id))).size!==prompts.length)throw new TypeError('A prompt recording requires unique source-bound ids and exact texts');
     const initial=String(initialId??prompts[0].id);if(!prompts.some(p=>String(p.id)===initial))throw new TypeError('Unknown source recording prompt: '+initial);

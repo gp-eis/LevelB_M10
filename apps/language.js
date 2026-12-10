@@ -534,6 +534,24 @@
     return `<header class="literacy-week-heading"><p class="month-label">Month 10 · Level ${lesson.level} · Week ${lesson.week}${extra?' · Extra Practice':''}</p><h1 class="title">${esc(displayWeekTitle(lesson))}</h1><nav class="week-tools" aria-label="Literacy tools"><a class="pill-btn orange" href="#song">🎵 Week Song</a><a class="pill-btn blue" href="#cards">🃏 Flashcards</a><a class="pill-btn green" href="#conversation">💬 Conversation</a>${lesson.level==='C'&&lesson.speechCards?.length?'<a class="pill-btn blue" href="#speech-cards">💬 Speech Book</a><a class="pill-btn green" href="#todays-speech">Today’s Speech</a>':''}</nav></header><nav class="literacy-page-nav" aria-label="Literacy page sequence"><strong class="literacy-page-nav__status">${extra?'Practice':'Page'} ${page-first+1} of ${indices.length}</strong><div class="literacy-page-nav__links">${indices.map((n,i)=>`<a href="${literacyPageHref(n)}" aria-label="${extra?'Practice':'Literacy'} page ${i+1}" ${page===n?'aria-current="page"':''}>${i+1}</a>`).join('')}</div></nav>`;
   }
   const literacyFooter = () => '';
+  function frameLiteracyActivity(target){
+    if(!target)return;
+    const bounds=target.getBoundingClientRect();
+    const inset=(el('.gp-navigation')?.getBoundingClientRect().height||56)+12;
+    const available=innerHeight-inset-20;
+    const offset=bounds.height<=available?inset+(available-bounds.height)/2:inset;
+    window.scrollTo({top:Math.max(0,scrollY+bounds.top-offset),behavior:'instant'});
+  }
+  function fitLiteracyOnRotation(root){
+    const orientation=matchMedia('(orientation: landscape)');
+    const refit=()=>requestAnimationFrame(()=>{
+      if(!root.isConnected||document.querySelector('[role="dialog"][aria-modal="true"]'))return;
+      const bounds=root.getBoundingClientRect();
+      if(bounds.top<innerHeight&&bounds.bottom>0)frameLiteracyActivity(el('#lesson-focus',root));
+    });
+    orientation.addEventListener('change',refit);
+    return ()=>orientation.removeEventListener('change',refit);
+  }
   function pendingVideo(title,detail){return `<section class="m10-media-pending"><div>${icon('play')}<h2>${title}</h2><p>${detail}</p><span class="reserved-tag">Video pending</span></div></section>`;}
   function literacyPage(page,adaptedPractice=false){
     if(!adaptedPractice&&page===1){
@@ -571,10 +589,19 @@
     if(!adaptedPractice&&lesson.level==='B'&&page>=3&&data?.weekActivities?.B?.[lesson.week]?.literacy){
       const sourcePage=data.weekActivities.B[lesson.week].literacy.pages[page-1];
       frame(`${literacyHeader(page)}<div id="m10-b-literacy"></div>`);
+      if(sourcePage.type==='sentence-pictures'){
+        const root=el('#m10-b-literacy'),reward=aReward(root);
+        const dispose=window.M10BookLiteracy.mount({root,page:sourcePage,lesson,assets,base:BASE,
+          speak:(text,end)=>speak(text,end,{localOnly:true}),mute,
+          onComplete:done=>{root.dataset.complete=String(!!done);reward.complete(done);}});
+        activeCleanup=()=>{dispose();reward.dispose();};
+        return;
+      }
       if(!window.M10BLiteracy)throw new Error('Level B Literacy is not loaded.');
       const root=el('#m10-b-literacy'),version=epoch;let reward=()=>{},disposed=false;
+      const disposeLayout=fitLiteracyOnRotation(root);
       const dispose=window.M10BLiteracy.mount({root,page:sourcePage,lesson,assets,base:BASE,speak:(text,end)=>speak(text,end,{localOnly:true}),mute,muteForRecordingPlayback:()=>mute({keepARowPlayback:true}),onRecordStart:mute,onRecordingChange:active=>{if(!disposed){recordingActive=active;document.body.classList.toggle('voice-recording',active);}},onComplete:done=>{if(!disposed)root.dataset.complete=String(!!done);},onReward:()=>{if(disposed||version!==epoch||document.hidden)return;reward();reward=window.M10ARewards.show({cancelSpeech:mute,returnFocus:document.activeElement});}});
-      activeCleanup=()=>{disposed=true;reward();dispose();recordingActive=false;document.body.classList.remove('voice-recording');};return;
+      activeCleanup=()=>{disposed=true;disposeLayout();reward();dispose();recordingActive=false;document.body.classList.remove('voice-recording');};return;
     }
     if(!adaptedPractice&&lesson.literacyPages?.length&&window.M10BookLiteracy){
       const bookPage=lesson.literacyPages[page-1-literacyOpeningOffset()],speaking=['interview','scene-dialogue','picture-quiz','key-sentences'].includes(bookPage.type);
@@ -819,7 +846,7 @@
     if((!lesson||!route.activity||route.activity.startsWith('card-'))&&saved===undefined){
       const version=epoch;let interacted=false;const stop=()=>{interacted=true;};const events=['pointerdown','wheel','touchstart','keydown'];events.forEach(name=>window.addEventListener(name,stop,{once:true,passive:true}));const oldCleanup=activeCleanup;activeCleanup=()=>{events.forEach(name=>window.removeEventListener(name,stop));oldCleanup();};
       document.fonts?.ready.then(()=>requestAnimationFrame(()=>requestAnimationFrame(()=>{if(version!==epoch||interacted||performance.getEntriesByType('navigation')[0]?.type==='back_forward')return;const target=el('.selection-choices')||el('.carousel-wrap');if(!target)return;const rect=target.getBoundingClientRect(),nav=el('.gp-navigation').getBoundingClientRect(),inset=Math.max(12,nav.height)+12,remaining=innerHeight-inset-24,offset=rect.height<=remaining?inset+(remaining-rect.height)/2:inset;window.scrollTo({top:Math.max(0,scrollY+rect.top-offset),behavior:'instant'});})));}
-    if(lesson?.level==='A'&&/^lesson-\d+$/.test(route.activity)&&saved===undefined){
+    if(((lesson?.level==='A'&&/^lesson-\d+$/.test(route.activity))||(lesson?.level==='B'&&/^lesson-[3-6]$/.test(route.activity)))&&saved===undefined){
       const version=epoch;let interacted=false;const stop=()=>{interacted=true;},events=['pointerdown','wheel','touchstart','keydown'];events.forEach(name=>window.addEventListener(name,stop,{once:true,passive:true}));const oldCleanup=activeCleanup;activeCleanup=()=>{events.forEach(name=>window.removeEventListener(name,stop));oldCleanup();};
       Promise.resolve(document.fonts?.ready).then(()=>requestAnimationFrame(()=>requestAnimationFrame(()=>{if(version!==epoch||interacted||performance.getEntriesByType('navigation')[0]?.type==='back_forward')return;const target=el('#lesson-focus');if(!target)return;const bounds=target.getBoundingClientRect(),inset=(el('.gp-navigation')?.getBoundingClientRect().height||56)+12,available=innerHeight-inset-20,offset=bounds.height<=available?inset+(available-bounds.height)/2:inset;window.scrollTo({top:Math.max(0,scrollY+bounds.top-offset),behavior:'instant'});})));}
     if(lesson&&['literacy','reading','phonics','games'].includes(route.activity))try{sessionStorage.setItem(`m10-last:${lesson.id}`,route.activity);}catch{}

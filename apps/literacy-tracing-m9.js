@@ -8,7 +8,7 @@
   function rowsHTML(targets,img){
     return targets.map((card,index)=>`<section class="trace-row" data-trace-row="${index}" data-trace-sentence="${esc(card.sentence)}"><div class="sentence-picture">${img(card.imageKey,card.label||card.word||'', 'class="sentence-source-picture"')}</div><div class="sentence-practice-controls"><h3>${esc(card.sentence)}</h3><button class="trace-sentence-launch" type="button" aria-label="Trace ${esc(card.sentence)}"><svg class="sentence-trace-guide" viewBox="0 0 1000 240" preserveAspectRatio="xMidYMid meet" aria-hidden="true"><text x="500" y="145">${esc(card.sentence)}</text></svg><img class="sentence-trace-preview" hidden alt="Your tracing of ${esc(card.sentence)}"></button><small>Tap the sentence to trace it.</small><button class="reset-button" type="button" data-clear-trace>↻ Clear</button><div class="sentence-voice"><p class="voice-heading">🎶 Listen, then say it!</p><div class="voice-buttons"><button type="button" data-say="${esc(card.sentence)}" aria-label="Listen to ${esc(card.sentence)}"><span class="voice-icon" aria-hidden="true">🔊</span><span>Listen</span></button><button type="button" data-record data-practice="${index}" aria-label="Record ${esc(card.sentence)}"><span class="voice-icon" aria-hidden="true">🎤</span><span>My turn!</span></button></div></div></div></section>`).join('');
   }
-  function mount({root,lessonId,page,mute=()=>{},onComplete=()=>{},onReward=()=>window.showActivityReward?.()}){
+  function mount({root,lessonId,page,showPictureInDialog=false,mute=()=>{},onComplete=()=>{},onReward=()=>window.showActivityReward?.()}){
     if(!root)throw new Error('Tracing root is missing');
     const rows=[...root.querySelectorAll('[data-trace-sentence]')],done=root.querySelector('[data-writing-done]')||root.querySelector('#writing-done'),result=root.querySelector('.activity-result')||root.querySelector('#writing-result');
     if(!rows.length||!done||!result)throw new Error('Tracing requires sentence rows, Done and result in its root');
@@ -42,9 +42,19 @@
       if(disposed)return;activeClose?.(false);mute();setTraceLayout(row);
       const launch=row.querySelector('.trace-sentence-launch'),preview=row.querySelector('.sentence-trace-preview'),layout=layouts.get(row),saved=state.rows.get(row.dataset.traceRow);
       const modal=document.createElement('div');modal.className='word-trace-modal';
+      modal.style.setProperty?.('--trace-board-ratio',String(1000/layout.height));
       const titleId=`trace-dialog-title-${lessonId}-${page}-${row.dataset.traceRow}`;
       modal.innerHTML=`<section class="word-trace-dialog" role="dialog" aria-modal="true" aria-labelledby="${esc(titleId)}"><button class="word-trace-close" type="button" aria-label="Close tracing">×</button><h2 id="${esc(titleId)}">Trace the sentence</h2><p>Follow the pale letters with your finger or mouse.</p><div class="large-sentence-trace"><canvas width="1000" height="${layout.height}" aria-label="Sentence tracing board"></canvas></div><p class="trace-dialog-status" role="status" aria-live="polite"></p><div class="word-trace-actions"><button class="word-trace-reset" type="button">↻ Clear</button><button class="word-trace-go" type="button">Go! ✓</button></div></section>`;
       modal.querySelector('.large-sentence-trace').prepend(launch.querySelector('svg').cloneNode(true));
+      if(showPictureInDialog){
+        const picture=row.querySelector('.sentence-source-picture');
+        if(picture){
+          const heading=modal.querySelector('h2'), header=document.createElement('div');
+          header.className='b-trace-dialog-heading';
+          heading.before(header);
+          header.append(picture.cloneNode(false),heading);
+        }
+      }
       const oldOverflow=document.body.style.overflow,siblings=[...document.body.children].map(element=>({element,inert:element.inert}));
       document.body.append(modal);siblings.forEach(({element})=>element.inert=true);document.body.style.overflow='hidden';
       const canvas=modal.querySelector('canvas'),ctx=canvas.getContext('2d');canvas.width=1000;canvas.height=layout.height;modal.querySelector('.large-sentence-trace').style.aspectRatio=`1000/${layout.height}`;

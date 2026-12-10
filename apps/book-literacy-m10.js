@@ -70,34 +70,134 @@
       const markLine=index=>{visited.add(index);q('[data-book-dialogue-count]').textContent=`${visited.size} / ${lines.length}`;q(`[data-book-line="${index}"]`).classList.add('is-visited');onComplete(visited.size===lines.length&&lines.length>0);};
       markExternalListen=(index,text)=>{if(Number.isInteger(index)&&lines[index]?.text===text)markLine(index);};
       bindInstruction(instruction);onPromptChange(lines[0]||{});bindLines(lines,markLine,completionPolicy.successfulListeningRequired===true);bind(q('[data-book-dialogue-reset]'),'onclick',()=>{stop();visited.clear();qa('[data-book-line]').forEach(button=>button.classList.remove('is-visited'));q('[data-book-dialogue-count]').textContent=`0 / ${lines.length}`;onPromptChange(lines[0]||{});onComplete(false);});onComplete(false);
-    }else if(page.type==='vocabulary-map'){
+    }else if(page.type==='vocabulary-map'||page.type==='sentence-pictures'){
       const cards=page.cards||[],normalize=text=>String(text).toLowerCase().replace(/^(a|an) /,'').replace(/[^a-z0-9 ]/g,'').trim();
       const models=(page.lines||[]).filter(line=>normalize(line.text)!==normalize(page.heading||page.title)&&!cards.some(card=>normalize(card.label)===normalize(line.text)));
-      if(page.interaction==='listen-find'){
+      if((page.interaction==='listen-find'||page.type==='sentence-pictures') && page.sentenceRounds?.length){
+        const rounds = page.sentenceRounds;
+        const instruction = 'Tap the speaker. Listen, then choose a picture.';
+        root.innerHTML = `<section class="card m10-book-activity" id="lesson-focus">${heading()}${instructions(instruction)}
+          <p class="instruction" data-book-find-context hidden></p>
+          <div class="m10-book-find-prompt"><button class="match-listen" type="button" data-book-find-listen></button><p class="fc-status" data-book-find-count></p></div>
+          <p class="instruction" data-book-find-cue hidden></p>
+          <div class="m10-book-find-choices">${[0,1].map(i => `<button class="picture-choice m10-book-word" type="button" data-book-word="${i}"><img alt=""><span data-book-word-star="${i}" aria-hidden="true"></span></button>`).join('')}</div>
+          <p class="activity-result" data-book-find-feedback role="status" aria-live="polite"></p>
+          <button class="fc-action" type="button" data-book-find-next hidden>Next picture →</button>
+          <button class="reset-button" type="button" data-book-find-reset>↻ Try again</button></section>`;
+        const listen = q('[data-book-find-listen]'), next = q('[data-book-find-next]');
+        const count = q('[data-book-find-count]'), feedback = q('[data-book-find-feedback]');
+        const choices = qa('[data-book-word]');
+        let turn = 0, solved = false, heard = false;
+
+        function lockChoices(locked){ choices.forEach(button => { button.disabled = locked; }); }
+        function showRound(){
+          const round = rounds[turn];
+          solved = false;
+          heard = false;
+          listen.textContent = `🔊 ${round.text}`;
+          listen.setAttribute('aria-label', `Listen: ${round.text}`);
+          const context = q('[data-book-find-context]'), cue = q('[data-book-find-cue]');
+          context.textContent = round.context || '';
+          context.hidden = !round.context;
+          cue.textContent = round.cue || '';
+          cue.hidden = !round.cue;
+          count.textContent = `${turn + 1} / ${rounds.length}`;
+          next.hidden = true;
+          choices.forEach((button, index) => {
+            const choice = round.choices[index];
+            const path = choice.path || assets?.get(choice.imageKey)?.path;
+            if (!path) throw new Error(`Missing listening picture for ${choice.label}`);
+            const picture = button.querySelector('img');
+            picture.setAttribute('src', new URL(path.replace(/^apps\//, ''), base).href);
+            picture.setAttribute('alt', choice.label);
+            button.setAttribute('aria-label', choice.label);
+            button.classList.remove('is-wrong', 'is-visited');
+            q(`[data-book-word-star="${index}"]`).textContent = '';
+          });
+          lockChoices(true);
+          feedback.textContent = 'Tap the speaker to listen.';
+          onPromptChange({text: round.text});
+        }
+        function playRound(retry = false){
+          const round = rounds[turn];
+          const words = [round.context, round.text, round.cue].filter(Boolean).join(' ');
+          if (solved) { say(words, listen); return; }
+          heard = false;
+          lockChoices(true);
+          feedback.textContent = retry ? 'Listen again. Try the other picture.' : 'Listen to the sentence.';
+          say(words, listen, ok => {
+            heard = ok;
+            lockChoices(!ok);
+            feedback.textContent = ok ? (round.cue || 'Now tap the picture.') : 'Tap the speaker to try listening again.';
+          });
+        }
+        bindInstruction(instruction);
+        bind(listen, 'onclick', () => playRound());
+        choices.forEach((button, index) => bind(button, 'onclick', () => {
+          if (!heard || solved) return;
+          const round = rounds[turn];
+          choices.forEach(choice => choice.classList.remove('is-wrong'));
+          if (index !== round.answerIndex) {
+            button.classList.add('is-wrong');
+            playRound(true);
+            return;
+          }
+          solved = true;
+          lockChoices(true);
+          button.classList.add('is-visited');
+          q(`[data-book-word-star="${index}"]`).textContent = '★';
+          feedback.textContent = round.reply || round.text;
+          say(feedback.textContent, button);
+          if (turn + 1 < rounds.length) { next.hidden = false; return; }
+          count.textContent = `${rounds.length} / ${rounds.length} ★`;
+          onComplete(true);
+        }));
+        bind(next, 'onclick', () => {
+          if (!solved || turn + 1 >= rounds.length) return;
+          turn++;
+          showRound();
+          listen.focus?.({preventScroll:true});
+          playRound();
+        });
+        bind(q('[data-book-find-reset]'), 'onclick', () => { stop(); turn = 0; showRound(); onComplete(false); });
+        showRound();
+        onComplete(false);
+      }else if(page.interaction==='listen-find'){
         const promptRequired=completionPolicy.promptListeningRequired===true;
-        let turn=0,solved=false,promptHeard=!promptRequired;const found=new Set(),instruction='Tap Listen. Find the picture you hear. Tap its picture. You can listen again.';
-        root.innerHTML=`<section class="card m10-book-activity" id="lesson-focus">${heading()}${instructions(instruction)}<div class="m10-book-find-prompt"><button class="match-listen" type="button" data-book-find-listen>🔊 Listen</button><p class="fc-status" data-book-find-count>1 / ${cards.length}</p></div><div class="m10-book-find-choices">${cards.map((card,index)=>`<button class="picture-choice m10-book-word" type="button" data-book-word="${index}" aria-label="${esc(card.label)}">${image(card.imageKey,card.label)}<span class="flashcard-label">${esc(card.label)}</span><span data-book-word-star="${index}" aria-hidden="true"></span></button>`).join('')}</div><p class="activity-result" data-book-find-feedback role="status" aria-live="polite">Tap Listen to hear a word.</p><button class="fc-action" type="button" data-book-find-next hidden>Next picture →</button><div class="m10-book-source-model">${models.map((line,index)=>`<button class="match-listen" type="button" data-book-model="${index}" aria-label="Listen: ${esc(line.text)}">🔊 ${esc(line.text)}</button>`).join('')}</div><button class="reset-button" type="button" data-book-find-reset>↻ Try again</button></section>`;
+        const sentenceMatch=page.sentenceMatch;
+        const sentence=sentenceMatch?page.lines?.[0]?.text:'';
+        const choices=sentenceMatch?.choices||cards,total=sentenceMatch?1:cards.length;
+        if(sentenceMatch&&(!sentence||choices.length!==2||![0,1].includes(sentenceMatch.answerIndex)||choices.some(card=>!assets?.get(card.imageKey)?.path))){
+          throw new Error('Sentence matching requires an exact model and two available pictures');
+        }
+        const instruction=sentenceMatch?'Tap Listen. Choose the picture that matches the sentence.':'Tap Listen. Find the picture you hear. Tap its picture. You can listen again.';
+        const startMessage=sentenceMatch?'Tap Listen to hear the sentence.':'Tap Listen to hear a word.';
+        let turn=0,solved=false,promptHeard=!promptRequired;const found=new Set();
+        const answerIndex=()=>sentenceMatch?.answerIndex??turn;
+        const promptText=()=>sentence||`Find ${cards[turn].label}.`;
+        root.innerHTML=`<section class="card m10-book-activity" id="lesson-focus">${heading()}${instructions(instruction)}<div class="m10-book-find-prompt"><button class="match-listen" type="button" data-book-find-listen>🔊 Listen</button><p class="fc-status" data-book-find-count>1 / ${total}</p></div><div class="m10-book-find-choices">${choices.map((card,index)=>`<button class="picture-choice m10-book-word" type="button" data-book-word="${index}" aria-label="${esc(card.label)}">${image(card.imageKey,card.label)}${sentenceMatch?'':`<span class="flashcard-label">${esc(card.label)}</span>`}<span data-book-word-star="${index}" aria-hidden="true"></span></button>`).join('')}</div><p class="activity-result" data-book-find-feedback role="status" aria-live="polite">${esc(startMessage)}</p><button class="fc-action" type="button" data-book-find-next hidden>Next picture →</button>${sentenceMatch?'':`<div class="m10-book-source-model">${models.map((line,index)=>`<button class="match-listen" type="button" data-book-model="${index}" aria-label="Listen: ${esc(line.text)}">🔊 ${esc(line.text)}</button>`).join('')}</div>`}<button class="reset-button" type="button" data-book-find-reset>↻ Try again</button></section>`;
         const feedback=q('[data-book-find-feedback]');
         function render(){
-          const finished=found.size===cards.length,pairStart=Math.floor(turn/2)*2;
+          const finished=found.size===total,pairStart=Math.floor(turn/2)*2;
           qa('[data-book-word]').forEach(button=>{const index=+button.dataset.bookWord;button.hidden=!finished&&(index<pairStart||index>=pairStart+2);if(promptRequired)button.disabled=!finished&&(!promptHeard||solved);button.classList.remove('is-wrong','is-active');});
           q('[data-book-find-listen]').hidden=finished;q('[data-book-find-next]').hidden=true;
-          q('[data-book-find-count]').textContent=finished?`${found.size} / ${cards.length} ★`:`${turn+1} / ${cards.length}`;
+          q('[data-book-find-count]').textContent=finished?`${found.size} / ${total} ★`:`${turn+1} / ${total}`;
         }
-        const playPrompt=(text,message)=>{const targetTurn=turn;if(promptRequired){promptHeard=false;qa('[data-book-word]').forEach(button=>button.disabled=true);}feedback.textContent=message;say(text,q('[data-book-find-listen]'),promptRequired?ok=>{if(turn!==targetTurn||solved||found.size===cards.length)return;promptHeard=ok;qa('[data-book-word]').forEach(button=>button.disabled=!ok);feedback.textContent=ok?'Now tap the picture.':'Could not play the word. Tap Listen to try again.';}:undefined);};
-        const prompt=()=>{if(found.size===cards.length)return;playPrompt(`Find ${cards[turn].label}.`,'Listen, then tap a picture.');};
+        const playPrompt=(text,message)=>{const targetTurn=turn;if(promptRequired){promptHeard=false;qa('[data-book-word]').forEach(button=>button.disabled=true);}feedback.textContent=message;say(text,q('[data-book-find-listen]'),promptRequired?ok=>{if(turn!==targetTurn||solved||found.size===total)return;promptHeard=ok;qa('[data-book-word]').forEach(button=>button.disabled=!ok);feedback.textContent=ok?'Now tap the picture.':sentenceMatch?'Could not play the sentence. Tap Listen to try again.':'Could not play the word. Tap Listen to try again.';}:undefined);};
+        const prompt=()=>{if(found.size===total)return;playPrompt(promptText(),'Listen, then tap a picture.');};
         bindInstruction(instruction);bind(q('[data-book-find-listen]'),'onclick',prompt);
         qa('[data-book-word]').forEach(button=>bind(button,'onclick',()=>{
           const index=+button.dataset.bookWord;
-          if(found.size===cards.length){say(cards[index].label,button);return;}
+          if(found.size===total){say(sentenceMatch&&index===answerIndex()?sentence:choices[index].label,button);return;}
           if(button.hidden||solved||promptRequired&&!promptHeard)return;
           qa('[data-book-word]').forEach(choice=>choice.classList.remove('is-wrong'));
-          if(index!==turn){button.classList.add('is-wrong');playPrompt(`Try again. Find ${cards[turn].label}.`,'Listen again. Try the other picture.');return;}
-          solved=true;found.add(index);if(promptRequired)qa('[data-book-word]').forEach(choice=>choice.disabled=true);button.classList.add('is-visited');q(`[data-book-word-star="${index}"]`).textContent='★';feedback.textContent=cards[index].label;say(cards[index].label,button);
-          if(found.size===cards.length){render();feedback.textContent='You found every picture! Tap any picture to listen again.';onComplete(true);}else q('[data-book-find-next]').hidden=false;
+          if(index!==answerIndex()){button.classList.add('is-wrong');playPrompt(sentence||`Try again. ${promptText()}`,'Listen again. Try the other picture.');return;}
+          const matchedText=sentence||choices[index].label;
+          solved=true;found.add(index);if(promptRequired)qa('[data-book-word]').forEach(choice=>choice.disabled=true);button.classList.add('is-visited');q(`[data-book-word-star="${index}"]`).textContent='★';feedback.textContent=matchedText;say(matchedText,button);
+          if(found.size===total){render();if(!sentenceMatch)feedback.textContent='You found every picture! Tap any picture to listen again.';onComplete(true);}else q('[data-book-find-next]').hidden=false;
         }));
-        bind(q('[data-book-find-next]'),'onclick',()=>{if(!solved||found.size===cards.length)return;stop();turn++;solved=false;promptHeard=!promptRequired;render();prompt();});
-        bind(q('[data-book-find-reset]'),'onclick',()=>{stop();turn=0;solved=false;promptHeard=!promptRequired;found.clear();qa('[data-book-word]').forEach(button=>button.classList.remove('is-visited'));qa('[data-book-word-star]').forEach(star=>star.textContent='');feedback.textContent='Tap Listen to hear a word.';render();onComplete(false);});
+        bind(q('[data-book-find-next]'),'onclick',()=>{if(!solved||found.size===total)return;stop();turn++;solved=false;promptHeard=!promptRequired;render();prompt();});
+        bind(q('[data-book-find-reset]'),'onclick',()=>{stop();turn=0;solved=false;promptHeard=!promptRequired;found.clear();qa('[data-book-word]').forEach(button=>button.classList.remove('is-visited'));qa('[data-book-word-star]').forEach(star=>star.textContent='');feedback.textContent=startMessage;render();onComplete(false);});
         qa('[data-book-model]').forEach(button=>bind(button,'onclick',()=>say(models[+button.dataset.bookModel].text,button)));
         render();onComplete(false);
       }else{

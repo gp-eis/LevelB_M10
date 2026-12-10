@@ -53634,7 +53634,76 @@
               ]
             },
             {
+              "id": "b1-listen",
+              "type": "sentence-pictures",
+              "title": "Listen and choose",
+              "source": {
+                "bookId": "m10-b-03",
+                "pdfPage": 9,
+                "printedPage": 6
+              },
               "page": 3,
+              "sentenceRounds": [
+                {
+                  "text": "I can find hidden tunnels.",
+                  "answerIndex": 0,
+                  "choices": [
+                    {
+                      "label": "hidden tunnels",
+                      "path": "assets/month10/level-b/literacy/listening-v1/b1-hidden-tunnels.webp"
+                    },
+                    {
+                      "label": "cave paintings",
+                      "path": "assets/month10/level-b/literacy/listening-v1/b1-cave-paintings.webp"
+                    }
+                  ]
+                },
+                {
+                  "text": "I can find cave paintings.",
+                  "answerIndex": 1,
+                  "choices": [
+                    {
+                      "label": "fossils",
+                      "path": "assets/month10/level-b/literacy/listening-v1/b1-fossils.webp"
+                    },
+                    {
+                      "label": "cave paintings",
+                      "path": "assets/month10/level-b/literacy/listening-v1/b1-cave-paintings.webp"
+                    }
+                  ]
+                },
+                {
+                  "text": "I can find treasure.",
+                  "answerIndex": 0,
+                  "choices": [
+                    {
+                      "label": "a treasure chest",
+                      "path": "assets/month10/level-b/literacy/listening-v1/b1-treasure.webp"
+                    },
+                    {
+                      "label": "fossils",
+                      "path": "assets/month10/level-b/literacy/listening-v1/b1-fossils.webp"
+                    }
+                  ]
+                },
+                {
+                  "text": "I can find fossils.",
+                  "answerIndex": 1,
+                  "choices": [
+                    {
+                      "label": "a treasure chest",
+                      "path": "assets/month10/level-b/literacy/listening-v1/b1-treasure.webp"
+                    },
+                    {
+                      "label": "fossils",
+                      "path": "assets/month10/level-b/literacy/listening-v1/b1-fossils.webp"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "page": 4,
               "id": "b1-match-1",
               "type": "picture-match",
               "title": "Find the picture!",
@@ -53699,40 +53768,6 @@
                       "wordStatus": "source-exact"
                     }
                   ]
-                }
-              ]
-            },
-            {
-              "page": 4,
-              "id": "b1-trace-1",
-              "type": "trace-say",
-              "title": "Trace & say!",
-              "source": {
-                "bookId": "m10-b-active-literacy",
-                "pdfPage": 11,
-                "printedPage": 7
-              },
-              "webAdaptation": "Native Month9 sentence tracing modal and per-row listening/local recording, using every exact Writing sentence and its original illustration.",
-              "targets": [
-                {
-                  "id": "b1-literacy-p11-writing-1",
-                  "imageKey": "b1-literacy-p11-writing-1",
-                  "label": "I can find cave paintings.",
-                  "sentence": "I can find cave paintings.",
-                  "bookId": "m10-b-active-literacy",
-                  "pdfPage": 11,
-                  "printedPage": 7,
-                  "textStatus": "source-exact"
-                },
-                {
-                  "id": "b1-literacy-p11-writing-2",
-                  "imageKey": "b1-literacy-p11-writing-2",
-                  "label": "I can find treasure.",
-                  "sentence": "I can find treasure.",
-                  "bookId": "m10-b-active-literacy",
-                  "pdfPage": 11,
-                  "printedPage": 7,
-                  "textStatus": "source-exact"
                 }
               ]
             },
@@ -53812,11 +53847,31 @@
               "title": "Trace & say!",
               "source": {
                 "bookId": "m10-b-active-literacy",
-                "pdfPage": 13,
-                "printedPage": 9
+                "pdfPage": 11,
+                "printedPage": 7
               },
-              "webAdaptation": "Native Month9 sentence tracing modal and per-row listening/local recording, using every exact Writing sentence and its original illustration.",
+              "webAdaptation": "Trace, listen and say one pictured Writing sentence at a time in printed page order.",
               "targets": [
+                {
+                  "id": "b1-literacy-p11-writing-1",
+                  "imageKey": "b1-literacy-p11-writing-1",
+                  "label": "I can find cave paintings.",
+                  "sentence": "I can find cave paintings.",
+                  "bookId": "m10-b-active-literacy",
+                  "pdfPage": 11,
+                  "printedPage": 7,
+                  "textStatus": "source-exact"
+                },
+                {
+                  "id": "b1-literacy-p11-writing-2",
+                  "imageKey": "b1-literacy-p11-writing-2",
+                  "label": "I can find treasure.",
+                  "sentence": "I can find treasure.",
+                  "bookId": "m10-b-active-literacy",
+                  "pdfPage": 11,
+                  "printedPage": 7,
+                  "textStatus": "source-exact"
+                },
                 {
                   "id": "b1-literacy-p13-writing-1",
                   "imageKey": "b1-literacy-p13-writing-1",
@@ -53836,6 +53891,18 @@
                   "pdfPage": 13,
                   "printedPage": 9,
                   "textStatus": "source-exact"
+                }
+              ],
+              "sources": [
+                {
+                  "bookId": "m10-b-active-literacy",
+                  "pdfPage": 11,
+                  "printedPage": 7
+                },
+                {
+                  "bookId": "m10-b-active-literacy",
+                  "pdfPage": 13,
+                  "printedPage": 9
                 }
               ]
             }
@@ -54157,7 +54224,104 @@
               ]
             },
             {
+              "id": "b2-listen",
+              "type": "sentence-pictures",
+              "title": "Listen and choose",
+              "source": {
+                "bookId": "m10-b-03",
+                "pdfPage": 15,
+                "printedPage": 12
+              },
               "page": 3,
+              "sentenceRounds": [
+                {
+                  "text": "I explore by using my five senses.",
+                  "answerIndex": 1,
+                  "choices": [
+                    {
+                      "label": "a treasure chest",
+                      "path": "assets/month10/level-b/literacy/listening-v1/b1-treasure.webp"
+                    },
+                    {
+                      "label": "the five senses",
+                      "path": "assets/month10/level-b/literacy/listening-v1/five-senses.webp"
+                    }
+                  ]
+                },
+                {
+                  "text": "I explore by touching.",
+                  "answerIndex": 0,
+                  "choices": [
+                    {
+                      "label": "touching a tree",
+                      "path": "assets/month10/level-b/literacy/listening-v1/b2-touching.webp"
+                    },
+                    {
+                      "label": "listening with an ear",
+                      "path": "assets/month10/level-b/literacy/listening-v1/b2-hearing.webp"
+                    }
+                  ]
+                },
+                {
+                  "text": "I explore by smelling.",
+                  "answerIndex": 1,
+                  "choices": [
+                    {
+                      "label": "tasting a sandwich",
+                      "path": "assets/month10/level-b/literacy/listening-v1/b2-tasting.webp"
+                    },
+                    {
+                      "label": "smelling a flower",
+                      "path": "assets/month10/level-b/literacy/listening-v1/b2-smelling.webp"
+                    }
+                  ]
+                },
+                {
+                  "text": "I explore by tasting.",
+                  "answerIndex": 0,
+                  "choices": [
+                    {
+                      "label": "tasting a sandwich",
+                      "path": "assets/month10/level-b/literacy/listening-v1/b2-tasting.webp"
+                    },
+                    {
+                      "label": "looking closely at an insect",
+                      "path": "assets/month10/level-b/literacy/listening-v1/b2-seeing.webp"
+                    }
+                  ]
+                },
+                {
+                  "text": "I explore by hearing.",
+                  "answerIndex": 1,
+                  "choices": [
+                    {
+                      "label": "touching a tree",
+                      "path": "assets/month10/level-b/literacy/listening-v1/b2-touching.webp"
+                    },
+                    {
+                      "label": "listening with an ear",
+                      "path": "assets/month10/level-b/literacy/listening-v1/b2-hearing.webp"
+                    }
+                  ]
+                },
+                {
+                  "text": "I explore by seeing.",
+                  "answerIndex": 0,
+                  "choices": [
+                    {
+                      "label": "looking closely at an insect",
+                      "path": "assets/month10/level-b/literacy/listening-v1/b2-seeing.webp"
+                    },
+                    {
+                      "label": "smelling a flower",
+                      "path": "assets/month10/level-b/literacy/listening-v1/b2-smelling.webp"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "page": 4,
               "id": "b2-match-1",
               "type": "picture-match",
               "title": "Find the picture!",
@@ -54222,50 +54386,6 @@
                       "wordStatus": "descriptive-picture-label"
                     }
                   ]
-                }
-              ]
-            },
-            {
-              "page": 4,
-              "id": "b2-trace-1",
-              "type": "trace-say",
-              "title": "Trace & say!",
-              "source": {
-                "bookId": "m10-b-active-literacy",
-                "pdfPage": 21,
-                "printedPage": 17
-              },
-              "webAdaptation": "Native Month9 sentence tracing modal and per-row listening/local recording, using every exact Writing sentence and its original illustration.",
-              "targets": [
-                {
-                  "id": "b2-literacy-p21-writing-1",
-                  "imageKey": "b2-literacy-p21-writing-1",
-                  "label": "I explore by touching.",
-                  "sentence": "I explore by touching.",
-                  "bookId": "m10-b-active-literacy",
-                  "pdfPage": 21,
-                  "printedPage": 17,
-                  "textStatus": "source-exact"
-                },
-                {
-                  "id": "b2-literacy-p21-writing-2",
-                  "imageKey": "b2-literacy-p21-writing-2",
-                  "label": "I explore by smelling.",
-                  "sentence": "I explore by smelling.",
-                  "bookId": "m10-b-active-literacy",
-                  "pdfPage": 21,
-                  "printedPage": 17,
-                  "textStatus": "source-exact"
-                },
-                {
-                  "id": "b2-literacy-p21-writing-3",
-                  "imageKey": "b2-literacy-p21-writing-3",
-                  "label": "I explore by tasting.",
-                  "sentence": "I explore by tasting.",
-                  "bookId": "m10-b-active-literacy",
-                  "pdfPage": 21,
-                  "printedPage": 17,
-                  "textStatus": "source-exact"
                 }
               ]
             },
@@ -54345,11 +54465,41 @@
               "title": "Trace & say!",
               "source": {
                 "bookId": "m10-b-active-literacy",
-                "pdfPage": 23,
-                "printedPage": 19
+                "pdfPage": 21,
+                "printedPage": 17
               },
-              "webAdaptation": "Native Month9 sentence tracing modal and per-row listening/local recording, using every exact Writing sentence and its original illustration.",
+              "webAdaptation": "Trace, listen and say one pictured Writing sentence at a time in printed page order.",
               "targets": [
+                {
+                  "id": "b2-literacy-p21-writing-1",
+                  "imageKey": "b2-literacy-p21-writing-1",
+                  "label": "I explore by touching.",
+                  "sentence": "I explore by touching.",
+                  "bookId": "m10-b-active-literacy",
+                  "pdfPage": 21,
+                  "printedPage": 17,
+                  "textStatus": "source-exact"
+                },
+                {
+                  "id": "b2-literacy-p21-writing-2",
+                  "imageKey": "b2-literacy-p21-writing-2",
+                  "label": "I explore by smelling.",
+                  "sentence": "I explore by smelling.",
+                  "bookId": "m10-b-active-literacy",
+                  "pdfPage": 21,
+                  "printedPage": 17,
+                  "textStatus": "source-exact"
+                },
+                {
+                  "id": "b2-literacy-p21-writing-3",
+                  "imageKey": "b2-literacy-p21-writing-3",
+                  "label": "I explore by tasting.",
+                  "sentence": "I explore by tasting.",
+                  "bookId": "m10-b-active-literacy",
+                  "pdfPage": 21,
+                  "printedPage": 17,
+                  "textStatus": "source-exact"
+                },
                 {
                   "id": "b2-literacy-p23-writing-1",
                   "imageKey": "b2-literacy-p23-writing-1",
@@ -54369,6 +54519,18 @@
                   "pdfPage": 23,
                   "printedPage": 19,
                   "textStatus": "source-exact"
+                }
+              ],
+              "sources": [
+                {
+                  "bookId": "m10-b-active-literacy",
+                  "pdfPage": 21,
+                  "printedPage": 17
+                },
+                {
+                  "bookId": "m10-b-active-literacy",
+                  "pdfPage": 23,
+                  "printedPage": 19
                 }
               ]
             }
@@ -54792,7 +54954,90 @@
               ]
             },
             {
+              "id": "b3-listen",
+              "type": "sentence-pictures",
+              "title": "Listen and choose",
+              "source": {
+                "bookId": "m10-b-04",
+                "pdfPage": 9,
+                "printedPage": 6
+              },
               "page": 3,
+              "sentenceRounds": [
+                {
+                  "text": "They drew nature.",
+                  "answerIndex": 0,
+                  "choices": [
+                    {
+                      "label": "a cave painting of animals, water and mountains",
+                      "path": "assets/month10/page2-practice-v1/b3-1.webp"
+                    },
+                    {
+                      "label": "an open treasure chest by a cave wall",
+                      "path": "assets/month10/page2-practice-art-v2/backgrounds/treasure-alcove.webp"
+                    }
+                  ]
+                },
+                {
+                  "text": "They drew animals.",
+                  "answerIndex": 1,
+                  "choices": [
+                    {
+                      "label": "painted people",
+                      "path": "assets/month10/level-b/literacy/listening-v1/b3-people.webp"
+                    },
+                    {
+                      "label": "painted animals",
+                      "path": "assets/month10/level-b/literacy/listening-v1/b3-animals.webp"
+                    }
+                  ]
+                },
+                {
+                  "text": "They drew people.",
+                  "answerIndex": 0,
+                  "choices": [
+                    {
+                      "label": "painted people",
+                      "path": "assets/month10/level-b/literacy/listening-v1/b3-people.webp"
+                    },
+                    {
+                      "label": "painted mountains",
+                      "path": "assets/month10/level-b/literacy/listening-v1/b3-mountains.webp"
+                    }
+                  ]
+                },
+                {
+                  "text": "They drew rivers.",
+                  "answerIndex": 1,
+                  "choices": [
+                    {
+                      "label": "painted mountains",
+                      "path": "assets/month10/level-b/literacy/listening-v1/b3-mountains.webp"
+                    },
+                    {
+                      "label": "painted rivers",
+                      "path": "assets/month10/level-b/literacy/listening-v1/b3-rivers.webp"
+                    }
+                  ]
+                },
+                {
+                  "text": "They drew mountains.",
+                  "answerIndex": 0,
+                  "choices": [
+                    {
+                      "label": "painted mountains",
+                      "path": "assets/month10/level-b/literacy/listening-v1/b3-mountains.webp"
+                    },
+                    {
+                      "label": "painted animals",
+                      "path": "assets/month10/level-b/literacy/listening-v1/b3-animals.webp"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "page": 4,
               "id": "b3-match-1",
               "type": "picture-match",
               "title": "Find the picture!",
@@ -54857,40 +55102,6 @@
                       "wordStatus": "descriptive-picture-label"
                     }
                   ]
-                }
-              ]
-            },
-            {
-              "page": 4,
-              "id": "b3-trace-1",
-              "type": "trace-say",
-              "title": "Trace & say!",
-              "source": {
-                "bookId": "m10-b-active-literacy",
-                "pdfPage": 31,
-                "printedPage": 27
-              },
-              "webAdaptation": "Native Month9 sentence tracing modal and per-row listening/local recording, using every exact Writing sentence and its original illustration.",
-              "targets": [
-                {
-                  "id": "b3-literacy-p31-writing-1",
-                  "imageKey": "b3-literacy-p31-writing-1",
-                  "label": "They drew animals.",
-                  "sentence": "They drew animals.",
-                  "bookId": "m10-b-active-literacy",
-                  "pdfPage": 31,
-                  "printedPage": 27,
-                  "textStatus": "source-exact"
-                },
-                {
-                  "id": "b3-literacy-p31-writing-2",
-                  "imageKey": "b3-literacy-p31-writing-2",
-                  "label": "They drew people.",
-                  "sentence": "They drew people.",
-                  "bookId": "m10-b-active-literacy",
-                  "pdfPage": 31,
-                  "printedPage": 27,
-                  "textStatus": "source-exact"
                 }
               ]
             },
@@ -54970,11 +55181,31 @@
               "title": "Trace & say!",
               "source": {
                 "bookId": "m10-b-active-literacy",
-                "pdfPage": 33,
-                "printedPage": 29
+                "pdfPage": 31,
+                "printedPage": 27
               },
-              "webAdaptation": "Native Month9 sentence tracing modal and per-row listening/local recording, using every exact Writing sentence and its original illustration.",
+              "webAdaptation": "Trace, listen and say one pictured Writing sentence at a time in printed page order.",
               "targets": [
+                {
+                  "id": "b3-literacy-p31-writing-1",
+                  "imageKey": "b3-literacy-p31-writing-1",
+                  "label": "They drew animals.",
+                  "sentence": "They drew animals.",
+                  "bookId": "m10-b-active-literacy",
+                  "pdfPage": 31,
+                  "printedPage": 27,
+                  "textStatus": "source-exact"
+                },
+                {
+                  "id": "b3-literacy-p31-writing-2",
+                  "imageKey": "b3-literacy-p31-writing-2",
+                  "label": "They drew people.",
+                  "sentence": "They drew people.",
+                  "bookId": "m10-b-active-literacy",
+                  "pdfPage": 31,
+                  "printedPage": 27,
+                  "textStatus": "source-exact"
+                },
                 {
                   "id": "b3-literacy-p33-writing-1",
                   "imageKey": "b3-literacy-p33-writing-1",
@@ -54994,6 +55225,18 @@
                   "pdfPage": 33,
                   "printedPage": 29,
                   "textStatus": "source-exact"
+                }
+              ],
+              "sources": [
+                {
+                  "bookId": "m10-b-active-literacy",
+                  "pdfPage": 31,
+                  "printedPage": 27
+                },
+                {
+                  "bookId": "m10-b-active-literacy",
+                  "pdfPage": 33,
+                  "printedPage": 29
                 }
               ]
             }
@@ -55366,7 +55609,90 @@
               ]
             },
             {
+              "id": "b4-listen",
+              "type": "sentence-pictures",
+              "title": "Listen and choose",
+              "source": {
+                "bookId": "m10-b-04",
+                "pdfPage": 15,
+                "printedPage": 12
+              },
               "page": 3,
+              "sentenceRounds": [
+                {
+                  "text": "Because they were safe from danger.",
+                  "answerIndex": 0,
+                  "choices": [
+                    {
+                      "label": "a family sheltered inside a cave",
+                      "path": "assets/month10/page2-practice-art-v2/backgrounds/shelter-day.webp"
+                    },
+                    {
+                      "label": "an open mountain trail",
+                      "path": "assets/month10/page2-practice-art-v2/backgrounds/mountain-trail.webp"
+                    }
+                  ]
+                },
+                {
+                  "text": "They were safe from animals.",
+                  "answerIndex": 1,
+                  "choices": [
+                    {
+                      "label": "snow-covered trees",
+                      "path": "assets/month10/level-b/literacy/listening-v1/b4-snow.webp"
+                    },
+                    {
+                      "label": "wild animals",
+                      "path": "assets/month10/level-b/literacy/listening-v1/b4-animals.webp"
+                    }
+                  ]
+                },
+                {
+                  "text": "They were safe from the cold.",
+                  "answerIndex": 0,
+                  "choices": [
+                    {
+                      "label": "a frozen pond",
+                      "path": "assets/month10/level-b/literacy/listening-v1/b4-cold.webp"
+                    },
+                    {
+                      "label": "wild animals",
+                      "path": "assets/month10/level-b/literacy/listening-v1/b4-animals.webp"
+                    }
+                  ]
+                },
+                {
+                  "text": "They were safe from the rain.",
+                  "answerIndex": 1,
+                  "choices": [
+                    {
+                      "label": "snow-covered trees",
+                      "path": "assets/month10/level-b/literacy/listening-v1/b4-snow.webp"
+                    },
+                    {
+                      "label": "falling rain",
+                      "path": "assets/month10/level-b/literacy/listening-v1/b4-rain.webp"
+                    }
+                  ]
+                },
+                {
+                  "text": "They were safe from the snow.",
+                  "answerIndex": 0,
+                  "choices": [
+                    {
+                      "label": "snow-covered trees",
+                      "path": "assets/month10/level-b/literacy/listening-v1/b4-snow.webp"
+                    },
+                    {
+                      "label": "falling rain",
+                      "path": "assets/month10/level-b/literacy/listening-v1/b4-rain.webp"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "page": 4,
               "id": "b4-match-1",
               "type": "picture-match",
               "title": "Find the picture!",
@@ -55431,40 +55757,6 @@
                       "wordStatus": "source-exact"
                     }
                   ]
-                }
-              ]
-            },
-            {
-              "page": 4,
-              "id": "b4-trace-1",
-              "type": "trace-say",
-              "title": "Trace & say!",
-              "source": {
-                "bookId": "m10-b-active-literacy",
-                "pdfPage": 41,
-                "printedPage": 37
-              },
-              "webAdaptation": "Native Month9 sentence tracing modal and per-row listening/local recording, using every exact Writing sentence and its original illustration.",
-              "targets": [
-                {
-                  "id": "b4-literacy-p41-writing-1",
-                  "imageKey": "b4-literacy-p41-writing-1",
-                  "label": "They were safe from animals.",
-                  "sentence": "They were safe from animals.",
-                  "bookId": "m10-b-active-literacy",
-                  "pdfPage": 41,
-                  "printedPage": 37,
-                  "textStatus": "source-exact"
-                },
-                {
-                  "id": "b4-literacy-p41-writing-2",
-                  "imageKey": "b4-literacy-p41-writing-2",
-                  "label": "They were safe from the cold.",
-                  "sentence": "They were safe from the cold.",
-                  "bookId": "m10-b-active-literacy",
-                  "pdfPage": 41,
-                  "printedPage": 37,
-                  "textStatus": "source-exact"
                 }
               ]
             },
@@ -55544,11 +55836,31 @@
               "title": "Trace & say!",
               "source": {
                 "bookId": "m10-b-active-literacy",
-                "pdfPage": 43,
-                "printedPage": 39
+                "pdfPage": 41,
+                "printedPage": 37
               },
-              "webAdaptation": "Native Month9 sentence tracing modal and per-row listening/local recording, using every exact Writing sentence and its original illustration.",
+              "webAdaptation": "Trace, listen and say one pictured Writing sentence at a time in printed page order.",
               "targets": [
+                {
+                  "id": "b4-literacy-p41-writing-1",
+                  "imageKey": "b4-literacy-p41-writing-1",
+                  "label": "They were safe from animals.",
+                  "sentence": "They were safe from animals.",
+                  "bookId": "m10-b-active-literacy",
+                  "pdfPage": 41,
+                  "printedPage": 37,
+                  "textStatus": "source-exact"
+                },
+                {
+                  "id": "b4-literacy-p41-writing-2",
+                  "imageKey": "b4-literacy-p41-writing-2",
+                  "label": "They were safe from the cold.",
+                  "sentence": "They were safe from the cold.",
+                  "bookId": "m10-b-active-literacy",
+                  "pdfPage": 41,
+                  "printedPage": 37,
+                  "textStatus": "source-exact"
+                },
                 {
                   "id": "b4-literacy-p43-writing-1",
                   "imageKey": "b4-literacy-p43-writing-1",
@@ -55568,6 +55880,18 @@
                   "pdfPage": 43,
                   "printedPage": 39,
                   "textStatus": "source-exact"
+                }
+              ],
+              "sources": [
+                {
+                  "bookId": "m10-b-active-literacy",
+                  "pdfPage": 41,
+                  "printedPage": 37
+                },
+                {
+                  "bookId": "m10-b-active-literacy",
+                  "pdfPage": 43,
+                  "printedPage": 39
                 }
               ]
             }
